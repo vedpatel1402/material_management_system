@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <meta name="description" content="A clear view of company projects, targets, and material work." />
+    <title>Material Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/auth.css" />
+  </head>
+  <body>
+    <section class="auth-screen hidden" id="auth-screen" aria-label="Company sign in">
+      <div class="auth-brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9.5 16 4l11 5.5v13L16 28 5 22.5z"/><path d="m5 9.5 11 6 11-6M16 16v12M10.5 6.8l11 5.7"/></svg></span><span class="brand-copy"><strong>material<span>OS</span></strong><small>MANAGEMENT SYSTEM</small></span></div>
+      <form class="auth-card" id="auth-form"><span class="dialog-eyebrow">COMPANY WORKSPACE</span><h1>Welcome back</h1><p>Sign in to see your team's latest projects and updates.</p><label class="field-label">Company ID <span class="auth-hint">Your work email</span><input class="field-input" id="auth-email" type="email" autocomplete="username" placeholder="you@company.com" required></label><label class="field-label">Password<input class="field-input" id="auth-password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label><div class="auth-error" id="auth-error" role="alert"></div><button class="button button-primary auth-submit" type="submit">Sign in <span>→</span></button><div class="auth-help">Need access? Contact your company administrator.</div></form>
+      <div class="auth-footer">Secure sign-in · materialOS</div>
+    </section>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Material Management System home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9.5 16 4l11 5.5v13L16 28 5 22.5z"/><path d="m5 9.5 11 6 11-6M16 16v12M10.5 6.8l11 5.7"/></svg></span>
+          <span class="brand-copy"><strong>material<span>OS</span></strong><small>MANAGEMENT SYSTEM</small></span>
+        </a>
+        <div class="workspace-switch"><span class="workspace-icon">N</span><span class="workspace-copy"><b>Northstar Industries</b><small>Company workspace</small></span><span class="chevron">⌄</span></div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#dashboard"><span class="nav-icon">◫</span>Overview</a>
+          <a class="nav-link" href="#projects"><span class="nav-icon">▤</span>Projects<span class="nav-count" id="project-nav-count">08</span></a>
+        </nav>
+        <div class="department-heading"><span class="nav-label">DEPARTMENTS</span><button class="icon-button small" id="add-department" title="Add department" aria-label="Add department">＋</button></div>
+        <nav class="department-nav" id="department-nav" aria-label="Departments"></nav>
+        <div class="sidebar-bottom">
+          <div class="sync-status"><span class="status-dot"></span><span id="connection-label">Local demo data</span><button class="help-dot" title="Configure Supabase in config.js">?</button></div>
+          <button class="profile-button" id="account-button"><span class="avatar" id="profile-avatar">AM</span><span class="profile-copy"><b id="profile-display-name">Alex Morgan</b><small id="profile-role">Administrator</small></span><span class="more">···</span></button>
+        </div>
+      </aside>
+      <main class="main-area" id="dashboard">
+        <header class="topbar"><button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><b>Overview</b></div><div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button><button class="top-avatar" id="top-account" aria-label="Account">AM</button></div></header>
+        <div class="page-content">
+          <section class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> COMPANY OVERVIEW</div><h1>Good morning, <span id="greeting-name">Alex</span> <span class="wave">✳</span></h1><p>Here’s what’s happening across your projects today.</p></div><button class="button button-primary" id="new-project"><span>＋</span> New project</button></section>
+          <section class="metric-grid" aria-label="Project summary">
+            <article class="metric-card target-card"><div class="metric-top"><span class="metric-icon purple">◎</span><span class="metric-caption">THIS YEAR’S TARGET</span><button class="card-more" aria-label="Target options">···</button></div><div class="metric-value-row"><strong id="target-value">24</strong><span class="metric-unit">projects</span><span class="trend-chip">↗ 12.5%</span></div><div class="target-progress"><div class="progress-copy"><span><b id="completed-value">8</b> completed</span><span id="target-percent">33%</span></div><div class="progress-track"><span id="target-progress-bar" style="width:33%"></span></div></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">▤</span><span class="metric-caption">ACTIVE PROJECTS</span><button class="card-more" aria-label="Active project options">···</button></div><div class="metric-value-row"><strong id="active-value">8</strong><span class="metric-unit">projects</span></div><div class="metric-foot"><span class="metric-foot-dot blue-dot"></span>Across <b id="department-count">7</b> departments</div><div class="sparkline blue-spark"><svg viewBox="0 0 120 35" preserveAspectRatio="none"><path d="M0 27 C12 22 13 26 24 17 S39 24 50 15 S63 21 74 11 S87 17 97 8 S109 14 120 3"/></svg></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon amber">◷</span><span class="metric-caption">PENDING PROJECTS</span><button class="card-more" aria-label="Pending project options">···</button></div><div class="metric-value-row"><strong id="pending-value">3</strong><span class="metric-unit">need attention</span></div><div class="metric-foot"><span class="metric-foot-dot amber-dot"></span><b id="due-this-month">2</b> due this month</div><div class="sparkline amber-spark"><svg viewBox="0 0 120 35" preserveAspectRatio="none"><path d="M0 11 C14 8 17 17 27 14 S42 7 52 18 S68 11 78 23 S92 16 102 27 S111 22 120 31"/></svg></div></article>
+          </section>
+          <section class="content-grid">
+            <article class="panel projects-panel" id="projects">
+              <div class="panel-heading"><div><h2>Projects</h2><p>A snapshot of work across your company</p></div><button class="button button-subtle" id="view-all">View all <span>→</span></button></div>
+              <div class="project-toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search projects, PO number..." aria-label="Search projects and PO number"/><kbd>⌘ K</kbd></label><div class="filter-wrap"><button class="filter-button" id="status-filter">☷ <span>All status</span><b>⌄</b></button><div class="filter-menu hidden" id="filter-menu"><button data-status="All">All status</button><button data-status="In progress">In progress</button><button data-status="Planning">Planning</button><button data-status="On hold">On hold</button><button data-status="Completed">Completed</button></div></div></div>
+              <div class="table-scroll"><table><thead><tr><th>PROJECT <span>↕</span></th><th>DEPARTMENT</th><th>PO NUMBER</th><th>STATUS</th><th>DUE DATE <span>↕</span></th><th></th></tr></thead><tbody id="project-rows"></tbody></table></div>
+              <div class="table-footer"><span id="table-count">Showing 5 of 8 projects</span><div class="pagination"><button aria-label="Previous page" disabled>‹</button><button class="page-current">1</button><button>2</button><button aria-label="Next page">›</button></div></div>
+            </article>
+            <aside class="right-column">
+              <article class="panel target-panel"><div class="panel-heading compact"><div><h2>Annual target</h2><p>Project completion</p></div><button class="card-more" aria-label="Annual target options">···</button></div><div class="donut-wrap"><div class="donut"><div><strong id="donut-percent">33<span>%</span></strong><small>completed</small></div></div></div><div class="target-legend"><div><span class="legend-label"><i class="legend-dot purple-dot"></i>Completed</span><b id="legend-completed">8</b></div><div><span class="legend-label"><i class="legend-dot pale-dot"></i>Remaining</span><b id="legend-remaining">16</b></div><div class="legend-total"><span>Total target</span><b id="legend-target">24 projects</b></div></div><button class="text-link" id="edit-target">Edit annual target <span>→</span></button></article>
+              <article class="panel activity-panel"><div class="panel-heading compact"><div><h2>Recent activity</h2><p>Latest updates from your team</p></div><button class="card-more" aria-label="Activity options">···</button></div><div class="activity-list" id="activity-list"></div><button class="text-link" id="activity-link">View activity <span>→</span></button></article>
+            </aside>
+          </section>
+          <footer class="page-footer"><span>© 2026 materialOS</span><span>Built for better work <span class="heart">♥</span></span><a href="#">Help & support</a></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <dialog id="form-dialog" class="form-dialog"><form method="dialog" id="dialog-form"><button class="dialog-close" value="cancel" aria-label="Close">×</button><div id="dialog-content"></div></form></dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

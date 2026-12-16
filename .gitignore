@@ -1,0 +1,5 @@
+.temp/
+.branches/
+node_modules/
+.env
+*.local
