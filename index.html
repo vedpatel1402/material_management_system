@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <meta name="description" content="A clear view of company projects, targets, and material work." />
+    <title>Material Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/auth.css" />
+  </head>
+  <body>
+    <section class="auth-screen hidden" id="auth-screen" aria-label="Company sign in">
+      <div class="auth-brand"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9.5 16 4l11 5.5v13L16 28 5 22.5z"/><path d="m5 9.5 11 6 11-6M16 16v12M10.5 6.8l11 5.7"/></svg></span><span class="brand-copy"><strong>material<span>OS</span></strong><small>MANAGEMENT SYSTEM</small></span></div>
+      <form class="auth-card" id="auth-form"><span class="dialog-eyebrow">COMPANY WORKSPACE</span><h1>Welcome back</h1><p>Sign in to see your team's latest projects and updates.</p><label class="field-label">Company ID <span class="auth-hint">Your work email</span><input class="field-input" id="auth-email" type="email" autocomplete="username" placeholder="you@company.com" required></label><label class="field-label">Password<input class="field-input" id="auth-password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label><div class="auth-error" id="auth-error" role="alert"></div><button class="button button-primary auth-submit" type="submit">Sign in <span>→</span></button><div class="auth-help">Need access? Contact your company administrator.</div></form>
+      <div class="auth-footer">Secure sign-in · materialOS</div>
+    </section>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Material Management System home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9.5 16 4l11 5.5v13L16 28 5 22.5z"/><path d="m5 9.5 11 6 11-6M16 16v12M10.5 6.8l11 5.7"/></svg></span>
+          <span class="brand-copy"><strong>material<span>OS</span></strong><small>MANAGEMENT SYSTEM</small></span>
+        </a>
+        <div class="workspace-switch"><span class="workspace-icon">N</span><span class="workspace-copy"><b>Northstar Industries</b><small>Company workspace</small></span><span class="chevron">⌄</span></div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#dashboard" data-view-link="overview"><span class="nav-icon">◫</span>Overview</a>
+          <a class="nav-link" href="#projects" data-view-link="projects"><span class="nav-icon">▤</span>Projects<span class="nav-count" id="project-nav-count">08</span></a>
+          <a class="nav-link" href="#execution" data-view-link="execution"><span class="nav-icon">▦</span>Execution<span class="nav-count" id="execution-nav-count">05</span></a>
+        </nav>
+        <div class="department-heading"><span class="nav-label">DEPARTMENTS</span><button class="icon-button small" id="add-department" title="Add department" aria-label="Add department">＋</button></div>
+        <nav class="department-nav" id="department-nav" aria-label="Departments"></nav>
+        <div class="sidebar-bottom">
+          <div class="sync-status"><span class="status-dot"></span><span id="connection-label">Local demo data</span><button class="help-dot" title="Configure Supabase in config.js">?</button></div>
+          <button class="profile-button" id="account-button"><span class="avatar" id="profile-avatar">AM</span><span class="profile-copy"><b id="profile-display-name">Alex Morgan</b><small id="profile-role">Administrator</small></span><span class="more">···</span></button>
+        </div>
+      </aside>
+      <main class="main-area" id="dashboard">
+        <header class="topbar"><button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><b>Overview</b></div><div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button><button class="top-avatar" id="top-account" aria-label="Account">AM</button></div></header>
+        <div class="page-content">
+          <section class="execution-workspace" id="execution-workspace" hidden>
+            <div class="welcome-row execution-welcome"><div><div class="eyebrow"><span class="live-dot"></span> MMS EXECUTION</div><h1>Execution records</h1><p>Purchase orders, operational status, and linked records in one place.</p></div><button class="button button-primary" id="new-execution"><span>＋</span> New execution</button></div>
+            <article class="panel execution-panel">
+              <div class="panel-heading execution-panel-heading"><div><h2 id="execution-table-title">Execution records</h2><p id="execution-table-subtitle">Search by PO, line item, WBS, sales order, item code, or description</p></div><div class="execution-actions"><button class="button button-subtle" id="refresh-mms">Refresh</button><button class="button button-subtle admin-only" id="import-excel">Import Excel</button><input id="import-file" type="file" accept=".xlsx,.xls,.csv,.jpg,.jpeg,.pdf" multiple hidden><button class="button button-subtle" id="execution-export">Export view <span>↓</span></button></div></div>
+              <div class="project-toolbar execution-toolbar"><label class="search-box"><span>⌕</span><input id="execution-search" type="search" placeholder="Search all MMS records…" aria-label="Search MMS records"/><kbd>⌘ K</kbd></label><select id="execution-status-filter" class="filter-button" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>Requested</option><option>Scheduled</option><option>Complete</option><option>Rejected</option><option>Ready</option><option>Dispatched</option><option>Delivered</option></select><select id="execution-work-filter" class="filter-button" aria-label="Filter by type of work"><option value="All">All work types</option><option>Sub-Contracting</option><option>Services</option><option>Bought Out</option></select><select id="execution-month-filter" class="filter-button" aria-label="Filter by month"><option value="All">All months</option></select><select id="execution-view-select" class="filter-button" aria-label="Saved views"><option value="">Saved views</option><option value="pending-inspection">Pending inspection</option><option value="this-month-dispatch">This month's dispatch</option><option value="pending-invoice">Pending invoice</option><option value="monthly-load-plan">Monthly load plan</option></select><button class="button button-subtle" id="save-execution-view">Save view</button><label class="deleted-toggle admin-only"><input type="checkbox" id="show-deleted"> Show deleted</label></div>
+              <div class="execution-tabs" role="tablist" aria-label="MMS tables"><button class="execution-tab active" data-mms-tab="executions">Executions <span id="count-executions">0</span></button><button class="execution-tab" data-mms-tab="drawings">Drawings <span id="count-drawings">0</span></button><button class="execution-tab" data-mms-tab="inspections">Inspections <span id="count-inspections">0</span></button><button class="execution-tab" data-mms-tab="dispatches">Dispatches <span id="count-dispatches">0</span></button><button class="execution-tab" data-mms-tab="invoices">Invoices <span id="count-invoices">0</span></button><button class="execution-tab" data-mms-tab="plans">Monthly load plan <span id="count-plans">0</span></button></div>
+              <div class="monthly-rollup" id="monthly-rollup" hidden></div>
+              <div class="table-scroll execution-table-scroll"><table class="execution-table"><thead id="execution-head"></thead><tbody id="execution-rows"></tbody></table></div>
+              <div class="table-footer"><span id="execution-table-count">0 records</span><span class="execution-footnote">Changes are saved to the execution record and its linked tables.</span></div>
+            </article>
+            <div class="execution-detail" id="execution-detail" hidden></div>
+          </section>
+          <section class="mms-dashboard" id="mms-dashboard" aria-labelledby="mms-dashboard-title">
+            <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> MANUFACTURING OPERATIONS</div><h2 id="mms-dashboard-title">MMS dashboard</h2><p>Live order, inspection, dispatch, invoice, and plan indicators. Select a metric to open its records.</p></div></div>
+            <div class="execution-metrics" aria-label="MMS operational dashboard">
+              <article><button class="mms-metric" data-mms-kpi="orders"><small>TOTAL ORDERS</small><strong id="mms-total-orders">0</strong><span>Open execution records</span></button></article>
+              <article><button class="mms-metric" data-mms-kpi="quantity"><small>TOTAL ORDER QUANTITY</small><strong id="mms-total-quantity">0</strong><span>Across active orders</span></button></article>
+              <article><button class="mms-metric" data-mms-kpi="pending-quantity"><small>PENDING QUANTITY</small><strong id="mms-pending-quantity">0</strong><span>Remaining production</span></button></article>
+              <article><button class="mms-metric" data-mms-kpi="pending-inspection"><small>PENDING INSPECTION</small><strong id="mms-pending-inspection">0</strong><span>Awaiting inspection</span></button></article>
+              <article><button class="mms-metric" data-mms-kpi="ready-dispatch"><small>READY FOR DISPATCH</small><strong id="mms-ready-dispatch">0</strong><span>Ready dispatch records</span></button></article>
+              <article><button class="mms-metric" data-mms-kpi="dispatched"><small>DISPATCHED</small><strong id="mms-dispatched">0</strong><span>Dispatched or delivered</span></button></article>
+              <article><button class="mms-metric" data-mms-kpi="pending-invoice"><small>INVOICE PENDING</small><strong id="mms-invoice-pending">0</strong><span>Orders without invoices</span></button></article>
+              <article><button class="mms-metric" data-mms-kpi="monthly-plan"><small>MONTHLY PLAN PROGRESS</small><strong id="mms-plan-progress">0%</strong><span>Completed vs plan target</span></button></article>
+            </div>
+          </section>
+          <section class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> COMPANY OVERVIEW</div><h1>Good morning, <span id="greeting-name">Alex</span> <span class="wave">✳</span></h1><p>Here’s what’s happening across your projects today.</p></div><button class="button button-primary" id="new-project"><span>＋</span> New project</button></section>
+          <section class="metric-grid" aria-label="Project summary">
+            <article class="metric-card target-card"><div class="metric-top"><span class="metric-icon purple">◎</span><span class="metric-caption">THIS YEAR’S TARGET</span><button class="card-more" aria-label="Target options">···</button></div><div class="metric-value-row"><strong id="target-value">24</strong><span class="metric-unit">projects</span><span class="trend-chip">↗ 12.5%</span></div><div class="target-progress"><div class="progress-copy"><span><b id="completed-value">8</b> completed</span><span id="target-percent">33%</span></div><div class="progress-track"><span id="target-progress-bar" style="width:33%"></span></div></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">▤</span><span class="metric-caption">ACTIVE PROJECTS</span><button class="card-more" aria-label="Active project options">···</button></div><div class="metric-value-row"><strong id="active-value">8</strong><span class="metric-unit">projects</span></div><div class="metric-foot"><span class="metric-foot-dot blue-dot"></span>Across <b id="department-count">7</b> departments</div><div class="sparkline blue-spark"><svg viewBox="0 0 120 35" preserveAspectRatio="none"><path d="M0 27 C12 22 13 26 24 17 S39 24 50 15 S63 21 74 11 S87 17 97 8 S109 14 120 3"/></svg></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon amber">◷</span><span class="metric-caption">PENDING PROJECTS</span><button class="card-more" aria-label="Pending project options">···</button></div><div class="metric-value-row"><strong id="pending-value">3</strong><span class="metric-unit">need attention</span></div><div class="metric-foot"><span class="metric-foot-dot amber-dot"></span><b id="due-this-month">2</b> due this month</div><div class="sparkline amber-spark"><svg viewBox="0 0 120 35" preserveAspectRatio="none"><path d="M0 11 C14 8 17 17 27 14 S42 7 52 18 S68 11 78 23 S92 16 102 27 S111 22 120 31"/></svg></div></article>
+          </section>
+          <section class="content-grid">
+            <article class="panel projects-panel" id="projects">
+              <div class="panel-heading"><div><h2>Projects</h2><p>A snapshot of work across your company</p></div><button class="button button-subtle" id="view-all">View all <span>→</span></button></div>
+              <div class="project-toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search projects, PO number..." aria-label="Search projects and PO number"/><kbd>⌘ K</kbd></label><div class="filter-wrap"><button class="filter-button" id="status-filter">☷ <span>All status</span><b>⌄</b></button><div class="filter-menu hidden" id="filter-menu"><button data-status="All">All status</button><button data-status="In progress">In progress</button><button data-status="Planning">Planning</button><button data-status="On hold">On hold</button><button data-status="Completed">Completed</button></div></div></div>
+              <div class="table-scroll"><table><thead><tr><th>PROJECT <span>↕</span></th><th>DEPARTMENT</th><th>PO NUMBER</th><th>STATUS</th><th>DUE DATE <span>↕</span></th><th></th></tr></thead><tbody id="project-rows"></tbody></table></div>
+              <div class="table-footer"><span id="table-count">Showing 5 of 8 projects</span><div class="pagination"><button aria-label="Previous page" disabled>‹</button><button class="page-current">1</button><button>2</button><button aria-label="Next page">›</button></div></div>
+            </article>
+            <aside class="right-column">
+              <article class="panel target-panel"><div class="panel-heading compact"><div><h2>Annual target</h2><p>Project completion</p></div><button class="card-more" aria-label="Annual target options">···</button></div><div class="donut-wrap"><div class="donut"><div><strong id="donut-percent">33<span>%</span></strong><small>completed</small></div></div></div><div class="target-legend"><div><span class="legend-label"><i class="legend-dot purple-dot"></i>Completed</span><b id="legend-completed">8</b></div><div><span class="legend-label"><i class="legend-dot pale-dot"></i>Remaining</span><b id="legend-remaining">16</b></div><div class="legend-total"><span>Total target</span><b id="legend-target">24 projects</b></div></div><button class="text-link" id="edit-target">Edit annual target <span>→</span></button></article>
+              <article class="panel activity-panel"><div class="panel-heading compact"><div><h2>Recent activity</h2><p>Latest updates from your team</p></div><button class="card-more" aria-label="Activity options">···</button></div><div class="activity-list" id="activity-list"></div><button class="text-link" id="activity-link">View activity <span>→</span></button></article>
+            </aside>
+          </section>
+          <section class="project-library" id="project-library" hidden>
+            <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> PROJECT REGISTER</div><h1>All projects</h1><p>Browse project details. Records are read-only here; administrators can delete a project.</p></div></div>
+            <article class="panel"><div class="project-toolbar"><label class="search-box"><span>⌕</span><input id="library-project-search" type="search" placeholder="Search all project details…" aria-label="Search all projects"/></label><select class="filter-button" id="library-project-status"><option value="All">All statuses</option><option>In progress</option><option>Planning</option><option>On hold</option><option>Completed</option></select></div><div class="table-scroll"><table class="project-library-table"><thead><tr><th>PROJECT</th><th>DEPARTMENT</th><th>SUB-DEPARTMENT</th><th>PO NUMBER</th><th>STATUS</th><th>DUE DATE</th><th>OWNER</th><th>LAST UPDATED</th><th></th></tr></thead><tbody id="project-library-rows"></tbody></table></div><div class="table-footer"><span id="project-library-count">0 projects</span></div></article>
+          </section>
+          <footer class="page-footer"><span>© 2026 materialOS</span><span>Built for better work <span class="heart">♥</span></span><a href="#">Help & support</a></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <dialog id="form-dialog" class="form-dialog"><form method="dialog" id="dialog-form"><button class="dialog-close" value="cancel" aria-label="Close">×</button><div id="dialog-content"></div></form></dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
